@@ -106,7 +106,7 @@ public class BlockChoppingBlock extends BlockHPBase {
 
     private static void playStrikeFeedback(Level level, BlockPos pos, ItemStack target) {
         float pitch = 0.85F + level.getRandom().nextFloat() * 0.20F;
-        level.playSound(null, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 0.9F, pitch);
+        level.playSound(null, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 0.9F, pitch);
         if (level instanceof ServerLevel serverLevel && !target.isEmpty()) {
             serverLevel.sendParticles(
                     new BlockParticleOption(ParticleTypes.BLOCK, Blocks.OAK_LOG.defaultBlockState()),

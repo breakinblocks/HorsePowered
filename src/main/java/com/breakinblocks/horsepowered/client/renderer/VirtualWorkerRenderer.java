@@ -27,7 +27,9 @@ public class VirtualWorkerRenderer {
     private static Entity forcedNameTagEntity;
 
     public static boolean isLookedAt(Entity entity) {
-        if (entity == null || !entity.hasCustomName() || !Minecraft.renderNames()) return false;
+        if (entity == null
+                || !entity.hasCustomName()
+                || Minecraft.getInstance().gui.hud.isHidden()) return false;
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null || entity.isInvisibleTo(player)) return false;

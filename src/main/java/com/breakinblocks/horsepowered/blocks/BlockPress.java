@@ -9,6 +9,7 @@ import com.breakinblocks.horsepowered.recipes.HPRecipes;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -148,7 +149,7 @@ public class BlockPress extends BlockHPBase {
         if (stack.isEmpty()) {
             player.setItemInHand(hand, given);
         } else if (!player.getInventory().add(given)) {
-            player.drop(given, false);
+            player.drop(given, false, Prediction.SERVER_ONLY);
         }
         return true;
     }

@@ -6,6 +6,7 @@ import com.breakinblocks.horsepowered.util.Utils;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -144,7 +145,7 @@ public abstract class BlockHPBase extends Block implements EntityBlock {
             ItemStack taken = te.removeItem(outputSlot, te.getItem(outputSlot).getCount());
             if (!taken.isEmpty()) {
                 emptiedOutput(level, pos);
-                player.getInventory().placeItemBackInInventory(taken);
+                player.getInventory().placeItemBackInInventory(taken, Prediction.SERVER_ONLY);
             }
             return InteractionResult.SUCCESS;
         }
@@ -210,7 +211,7 @@ public abstract class BlockHPBase extends Block implements EntityBlock {
                 horseTE.setWorkerToPlayer(player);
             }
         } else {
-            player.getInventory().placeItemBackInInventory(result);
+            player.getInventory().placeItemBackInInventory(result, Prediction.SERVER_ONLY);
         }
 
         te.setChanged();

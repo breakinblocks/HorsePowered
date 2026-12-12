@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "C": "minecraft:iron_chain",
     "P": "#minecraft:wooden_pressure_plates",

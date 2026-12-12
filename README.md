@@ -335,8 +335,8 @@ By default, horses, donkeys, mules, llamas, and trader llamas can power machines
 
 ## Requirements
 
-- Minecraft 26.1.2
-- NeoForge 26.1.2+
+- Minecraft 26.3
+- NeoForge 26.3.0.119+
 - Java 25+
 
 ## License

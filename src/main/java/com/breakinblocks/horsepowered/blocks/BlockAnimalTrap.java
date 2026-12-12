@@ -2,8 +2,6 @@ package com.breakinblocks.horsepowered.blocks;
 
 import com.breakinblocks.horsepowered.blockentity.AnimalTrapBlockEntity;
 import com.breakinblocks.horsepowered.blockentity.ModBlockEntities;
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,19 +39,11 @@ import org.jetbrains.annotations.Nullable;
 
 public class BlockAnimalTrap extends Block implements EntityBlock, SimpleWaterloggedBlock {
 
-    public static final MapCodec<BlockAnimalTrap> CODEC = RecordCodecBuilder.mapCodec(
-            instance -> instance.group(propertiesCodec()).apply(instance, BlockAnimalTrap::new));
-
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     public BlockAnimalTrap(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return CODEC;
     }
 
     @Override

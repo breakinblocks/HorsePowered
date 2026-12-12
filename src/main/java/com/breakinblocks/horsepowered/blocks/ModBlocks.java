@@ -49,7 +49,7 @@ public class ModBlocks {
                     .strength(-1.0F, 3600000.0F)
                     .noOcclusion()
                     .noLootTable()
-                    .pushReaction(PushReaction.BLOCK)));
+                    .pushReaction(PushReaction.IMMOVEABLE)));
 
     public static final DeferredBlock<Block> DRYING_RACK = BLOCKS.register(
             "drying_rack",
@@ -101,7 +101,7 @@ public class ModBlocks {
                             .replaceable()
                             .noCollision()
                             .strength(100.0F)
-                            .pushReaction(PushReaction.DESTROY)
+                            .pushReaction(PushReaction.POPPED)
                             .noLootTable()
                             .liquid()
                             .sound(SoundType.EMPTY),

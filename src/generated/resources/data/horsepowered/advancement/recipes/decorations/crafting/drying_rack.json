@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "horsepowered:crafting/drying_rack"
+        "recipes": "horsepowered:crafting/drying_rack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

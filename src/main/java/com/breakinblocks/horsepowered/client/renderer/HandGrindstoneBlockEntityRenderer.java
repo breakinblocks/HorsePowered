@@ -51,7 +51,6 @@ public class HandGrindstoneBlockEntityRenderer
         RenderUtils.extractItemState(state.secondaryItem, blockEntity.getItem(2), blockEntity.getLevel());
 
         state.showCounts = RenderUtils.shouldShowItemCounts(blockEntity.getBlockPos());
-        state.distanceToCameraSq = RenderUtils.distanceToCameraSq(blockEntity.getBlockPos(), cameraPos);
         state.inputCount = blockEntity.getItem(0).getCount();
         state.outputCount = blockEntity.getItem(1).getCount();
         state.secondaryCount = blockEntity.getItem(2).getCount();
@@ -79,15 +78,7 @@ public class HandGrindstoneBlockEntityRenderer
 
         if (state.showCounts) {
             RenderUtils.submitItemCount(
-                    state.inputCount,
-                    poseStack,
-                    collector,
-                    state.lightCoords,
-                    state.distanceToCameraSq,
-                    camera,
-                    0.5D,
-                    1.2D,
-                    0.5D);
+                    state.inputCount, poseStack, collector, state.lightCoords, camera, 0.5D, 1.2D, 0.5D);
             submitSideCount(state.outputCount, state.outputSide, poseStack, collector, state, camera);
             submitSideCount(state.secondaryCount, state.secondarySide, poseStack, collector, state, camera);
         }
@@ -102,8 +93,7 @@ public class HandGrindstoneBlockEntityRenderer
             CameraRenderState camera) {
         double x = 0.5 + side.getStepX() * 0.25;
         double z = 0.5 + side.getStepZ() * 0.25;
-        RenderUtils.submitItemCount(
-                count, poseStack, collector, state.lightCoords, state.distanceToCameraSq, camera, x, SIDE_Y + 0.3D, z);
+        RenderUtils.submitItemCount(count, poseStack, collector, state.lightCoords, camera, x, SIDE_Y + 0.3D, z);
     }
 
     private void submitSide(
@@ -123,7 +113,6 @@ public class HandGrindstoneBlockEntityRenderer
         public final ItemStackRenderState outputItem = new ItemStackRenderState();
         public final ItemStackRenderState secondaryItem = new ItemStackRenderState();
         public boolean showCounts;
-        public double distanceToCameraSq;
         public int inputCount;
         public int outputCount;
         public int secondaryCount;

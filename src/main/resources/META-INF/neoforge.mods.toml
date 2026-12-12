@@ -9,7 +9,7 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
-logoFile = "assets/horsepowered/icon.png"
+iconFile = "assets/horsepowered/icon.png"
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"
@@ -28,7 +28,7 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "jei"
 type = "optional"
-versionRange = "[28,)"
+versionRange = "[31,)"
 ordering = "AFTER"
 side = "CLIENT"
 

@@ -30,6 +30,8 @@ public class ModItems {
                     ModFluids.SEED_OIL_SOURCE.get(),
                     new Item.Properties()
                             .setId(ResourceKey.create(Registries.ITEM, registryName))
+                            .cookingFuel(ResourceKey.create(
+                                    Registries.CONTEXT_INT_PROVIDER, HorsePowerMod.id("cooking/time_seed_oil")))
                             .craftRemainder(Items.BUCKET)
                             .stacksTo(1)));
 

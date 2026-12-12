@@ -91,7 +91,7 @@ public class HorsePowerMod {
         HPRecipes.RECIPE_BOOK_CATEGORIES.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
 
-        container.registerConfig(ModConfig.Type.COMMON, HorsePowerConfig.COMMON_SPEC);
+        container.registerConfig(ModConfig.Type.LOCAL, HorsePowerConfig.COMMON_SPEC, MOD_ID + "-common.toml");
         container.registerConfig(ModConfig.Type.CLIENT, HorsePowerConfig.CLIENT_SPEC);
 
         modEventBus.addListener(this::commonSetup);

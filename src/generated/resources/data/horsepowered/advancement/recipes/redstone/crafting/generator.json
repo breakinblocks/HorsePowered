@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "horsepowered:crafting/generator"
+        "recipes": "horsepowered:crafting/generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

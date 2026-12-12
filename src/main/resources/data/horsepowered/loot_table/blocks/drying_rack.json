@@ -8,22 +8,18 @@
         {
           "type": "minecraft:item",
           "name": "horsepowered:drying_rack",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "horsepowered:drying_rack",
-              "properties": {
-                "part": "main"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "horsepowered:drying_rack",
+            "state": {
+              "part": "main"
             }
-          ]
+          }
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

@@ -39,7 +39,6 @@ public class GrindstoneBlockEntityRenderer
         RenderUtils.extractItemState(state.secondaryItem, blockEntity.getItem(2), blockEntity.getLevel());
 
         state.showCounts = RenderUtils.shouldShowItemCounts(blockEntity.getBlockPos());
-        state.distanceToCameraSq = RenderUtils.distanceToCameraSq(blockEntity.getBlockPos(), cameraPos);
         state.inputCount = blockEntity.getItem(0).getCount();
         state.outputCount = blockEntity.getItem(1).getCount();
         state.secondaryCount = blockEntity.getItem(2).getCount();
@@ -57,35 +56,11 @@ public class GrindstoneBlockEntityRenderer
 
         if (state.showCounts) {
             RenderUtils.submitItemCount(
-                    state.inputCount,
-                    poseStack,
-                    collector,
-                    state.lightCoords,
-                    state.distanceToCameraSq,
-                    camera,
-                    0.5D,
-                    0.95D,
-                    0.5D);
+                    state.inputCount, poseStack, collector, state.lightCoords, camera, 0.5D, 0.95D, 0.5D);
             RenderUtils.submitItemCount(
-                    state.outputCount,
-                    poseStack,
-                    collector,
-                    state.lightCoords,
-                    state.distanceToCameraSq,
-                    camera,
-                    0.5D,
-                    0.5D,
-                    0.18D);
+                    state.outputCount, poseStack, collector, state.lightCoords, camera, 0.5D, 0.5D, 0.18D);
             RenderUtils.submitItemCount(
-                    state.secondaryCount,
-                    poseStack,
-                    collector,
-                    state.lightCoords,
-                    state.distanceToCameraSq,
-                    camera,
-                    0.5D,
-                    0.5D,
-                    0.82D);
+                    state.secondaryCount, poseStack, collector, state.lightCoords, camera, 0.5D, 0.5D, 0.82D);
         }
     }
 

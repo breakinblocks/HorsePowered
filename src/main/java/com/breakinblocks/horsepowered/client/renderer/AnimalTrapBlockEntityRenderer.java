@@ -87,9 +87,9 @@ public class AnimalTrapBlockEntityRenderer
             float maxDim = Math.max(state.entityWidth, state.entityHeight);
             if (maxDim > 1.0F) baseScale /= maxDim;
             poseStack.translate(0.0F, 0.4F, 0.0F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.spin * 10.0F));
+            poseStack.rotateDegrees(Axis.YP, state.spin * 10.0F);
             poseStack.translate(0.0F, -0.2F, 0.0F);
-            poseStack.mulPose(Axis.XP.rotationDegrees(-30.0F));
+            poseStack.rotateDegrees(Axis.XP, -30.0F);
             poseStack.scale(baseScale, baseScale, baseScale);
             try {
                 @SuppressWarnings({"unchecked", "rawtypes"})
@@ -104,7 +104,7 @@ public class AnimalTrapBlockEntityRenderer
         if (!state.baitItem.isEmpty()) {
             poseStack.pushPose();
             poseStack.translate(0.5F, 0.45F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.spin * 10.0F));
+            poseStack.rotateDegrees(Axis.YP, state.spin * 10.0F);
             poseStack.scale(0.6F, 0.6F, 0.6F);
             state.baitItem.submit(
                     poseStack,

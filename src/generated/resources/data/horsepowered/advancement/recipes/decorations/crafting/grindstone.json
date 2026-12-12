@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "horsepowered:crafting/grindstone"
+        "recipes": "horsepowered:crafting/grindstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

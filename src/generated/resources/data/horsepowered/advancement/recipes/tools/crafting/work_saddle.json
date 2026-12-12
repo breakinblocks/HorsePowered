@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "horsepowered:crafting/work_saddle"
+        "recipes": "horsepowered:crafting/work_saddle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

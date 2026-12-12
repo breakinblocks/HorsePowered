@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "horsepowered:crafting/dough"
+        "recipes": "horsepowered:crafting/dough"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

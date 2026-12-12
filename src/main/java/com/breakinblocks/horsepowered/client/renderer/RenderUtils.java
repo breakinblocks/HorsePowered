@@ -51,9 +51,9 @@ public final class RenderUtils {
         poseStack.translate(x, y, z);
         poseStack.scale(scale, scale, scale);
         if (yRotation != 0) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(yRotation));
+            poseStack.rotateDegrees(Axis.YP, yRotation);
         }
-        poseStack.mulPose(Axis.XP.rotationDegrees(90));
+        poseStack.rotateDegrees(Axis.XP, 90);
         itemState.submit(poseStack, collector, lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
     }
@@ -82,10 +82,6 @@ public final class RenderUtils {
         return hit instanceof BlockHitResult blockHit && blockHit.getBlockPos().equals(pos);
     }
 
-    public static double distanceToCameraSq(BlockPos pos, Vec3 cameraPos) {
-        return cameraPos.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D);
-    }
-
     /**
      * Draws a stack size above a slot. Routed through submitNameTag so it billboards, draws a
      * see-through pass behind geometry, and picks up the accessibility text background setting.
@@ -95,7 +91,6 @@ public final class RenderUtils {
             PoseStack poseStack,
             SubmitNodeCollector collector,
             int lightCoords,
-            double distanceToCameraSq,
             CameraRenderState camera,
             double x,
             double y,
@@ -108,7 +103,6 @@ public final class RenderUtils {
                 Component.literal(Integer.toString(count)),
                 true,
                 lightCoords,
-                distanceToCameraSq,
                 camera);
     }
 

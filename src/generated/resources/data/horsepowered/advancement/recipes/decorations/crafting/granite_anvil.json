@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "horsepowered:crafting/granite_anvil"
+        "recipes": "horsepowered:crafting/granite_anvil"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -4,8 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.level.block.Blocks;
@@ -33,7 +33,7 @@ public class GearRenderer {
 
         collector.submitCustomGeometry(
                 poseStack,
-                Sheets.cutoutBlockSheet(),
+                RenderTypes.entityCutoutCull(sprite.atlasLocation()),
                 (pose, consumer) -> aabbBox(
                         consumer,
                         pose,
@@ -51,11 +51,11 @@ public class GearRenderer {
 
             poseStack.pushPose();
             poseStack.translate(0.5f, 0f, 0.5f);
-            poseStack.mulPose(Axis.YP.rotationDegrees(toothAngle));
+            poseStack.rotateDegrees(Axis.YP, toothAngle);
 
             collector.submitCustomGeometry(
                     poseStack,
-                    Sheets.cutoutBlockSheet(),
+                    RenderTypes.entityCutoutCull(sprite.atlasLocation()),
                     (pose, consumer) -> aabbBox(
                             consumer,
                             pose,

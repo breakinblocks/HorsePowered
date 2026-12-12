@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "horsepowered:crafting/chopper"
+        "recipes": "horsepowered:crafting/chopper"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

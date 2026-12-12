@@ -66,7 +66,7 @@ public class BlockGraniteAnvil extends BlockHPBase {
                         player.causeFoodExhaustion(
                                 HorsePowerConfig.graniteAnvilExhaustion.get().floatValue() + recipeHunger);
                         playStrikeFeedback(level, pos);
-                        player.swing(hand, true);
+                        player.swing(hand, stack.getInteractAnimation(), true);
                     }
                 }
                 return InteractionResult.SUCCESS;

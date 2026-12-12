@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "horsepowered:crafting/animal_trap"
+        "recipes": "horsepowered:crafting/animal_trap"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

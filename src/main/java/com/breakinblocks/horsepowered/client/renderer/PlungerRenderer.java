@@ -2,8 +2,8 @@ package com.breakinblocks.horsepowered.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.level.block.Blocks;
 
@@ -34,7 +34,7 @@ public class PlungerRenderer {
 
         collector.submitCustomGeometry(
                 poseStack,
-                Sheets.cutoutBlockSheet(),
+                RenderTypes.entityCutoutCull(sprite.atlasLocation()),
                 (pose, consumer) -> RenderUtils.renderTexturedBox(
                         consumer,
                         pose,

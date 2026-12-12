@@ -58,7 +58,6 @@ public class ChopperBlockEntityRenderer
         RenderUtils.extractItemState(state.outputItem, blockEntity.getItem(1), blockEntity.getLevel());
 
         state.showCounts = RenderUtils.shouldShowItemCounts(blockEntity.getBlockPos());
-        state.distanceToCameraSq = RenderUtils.distanceToCameraSq(blockEntity.getBlockPos(), cameraPos);
         state.inputCount = blockEntity.getItem(0).getCount();
         state.outputCount = blockEntity.getItem(1).getCount();
     }
@@ -82,7 +81,7 @@ public class ChopperBlockEntityRenderer
         poseStack.pushPose();
         if (state.facingRotation != 0) {
             poseStack.translate(0.5F, 0F, 0.5F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(state.facingRotation));
+            poseStack.rotateDegrees(Axis.YP, state.facingRotation);
             poseStack.translate(-0.5F, 0F, -0.5F);
         }
         BladeRenderer.renderBlade(poseStack, collector, state.visualWindup, state.lightCoords);
@@ -95,25 +94,9 @@ public class ChopperBlockEntityRenderer
 
         if (state.showCounts) {
             RenderUtils.submitItemCount(
-                    state.inputCount,
-                    poseStack,
-                    collector,
-                    state.lightCoords,
-                    state.distanceToCameraSq,
-                    camera,
-                    0.5D,
-                    1.15D,
-                    0.5D);
+                    state.inputCount, poseStack, collector, state.lightCoords, camera, 0.5D, 1.15D, 0.5D);
             RenderUtils.submitItemCount(
-                    state.outputCount,
-                    poseStack,
-                    collector,
-                    state.lightCoords,
-                    state.distanceToCameraSq,
-                    camera,
-                    0.5D,
-                    0.5D,
-                    0.9D);
+                    state.outputCount, poseStack, collector, state.lightCoords, camera, 0.5D, 0.5D, 0.9D);
         }
     }
 

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "horsepowered:crafting/flint_and_tinder"
+        "recipes": "horsepowered:crafting/flint_and_tinder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

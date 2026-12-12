@@ -4,6 +4,7 @@ import com.breakinblocks.horsepowered.blockentity.DryingRackBlockEntity;
 import com.breakinblocks.horsepowered.blockentity.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -115,7 +116,7 @@ public class BlockDryingRack extends Block implements EntityBlock {
         if (!level.isClientSide()) {
             rack.interactSlot(slot, stack, give -> {
                 if (!player.getInventory().add(give)) {
-                    player.drop(give, false);
+                    player.drop(give, false, Prediction.SERVER_ONLY);
                 }
             });
         }
@@ -135,7 +136,7 @@ public class BlockDryingRack extends Block implements EntityBlock {
         if (!level.isClientSide()) {
             rack.interactSlot(slot, ItemStack.EMPTY, give -> {
                 if (!player.getInventory().add(give)) {
-                    player.drop(give, false);
+                    player.drop(give, false, Prediction.SERVER_ONLY);
                 }
             });
         }
