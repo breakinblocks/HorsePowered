@@ -1,5 +1,6 @@
 package com.breakinblocks.horsepowered.blockentity;
 
+import com.breakinblocks.horsepowered.blocks.BlockDryingRack;
 import com.breakinblocks.horsepowered.blocks.ModBlocks;
 import com.breakinblocks.horsepowered.recipes.DryingRackRecipe;
 import com.breakinblocks.horsepowered.recipes.HPRecipeInput;
@@ -65,6 +66,25 @@ public class DryingRackBlockEntity extends BlockEntity {
 
     public IItemHandler getItemHandler() {
         return itemHandler;
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        invalidateRackCapabilities();
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        invalidateRackCapabilities();
+    }
+
+    private void invalidateRackCapabilities() {
+        if (level == null || level.isClientSide) return;
+        BlockState state = getBlockState();
+        if (!state.hasProperty(BlockDryingRack.FACING)) return;
+        BlockDryingRack.invalidateRackCapabilities(level, worldPosition, state.getValue(BlockDryingRack.FACING));
     }
 
     public boolean interactSlot(int slot, ItemStack handStack, java.util.function.Consumer<ItemStack> giveBack) {
