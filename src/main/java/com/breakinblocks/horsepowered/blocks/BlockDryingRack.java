@@ -72,6 +72,14 @@ public class BlockDryingRack extends Block implements EntityBlock {
             level.setBlock(
                     fillerPos, defaultBlockState().setValue(FACING, facing).setValue(PART, fillerPart), 3);
         }
+        invalidateRackCapabilities(level, pos, facing);
+    }
+
+    public static void invalidateRackCapabilities(Level level, BlockPos mainPos, Direction facing) {
+        level.invalidateCapabilities(mainPos);
+        for (DryingRackPart fillerPart : DryingRackPart.FILLERS) {
+            level.invalidateCapabilities(fillerPart.offsetFromMain(mainPos, facing));
+        }
     }
 
     public static BlockPos getMainPos(BlockState state, BlockPos thisPos) {
