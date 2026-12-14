@@ -1,8 +1,10 @@
 package com.breakinblocks.horsepowered;
 
+import com.breakinblocks.horsepowered.blockentity.DryingRackBlockEntity;
 import com.breakinblocks.horsepowered.blockentity.HPBlockEntityBase;
 import com.breakinblocks.horsepowered.blockentity.ModBlockEntities;
 import com.breakinblocks.horsepowered.blockentity.PressBlockEntity;
+import com.breakinblocks.horsepowered.blocks.BlockDryingRack;
 import com.breakinblocks.horsepowered.blocks.ModBlocks;
 import com.breakinblocks.horsepowered.client.ClientExtensions;
 import com.breakinblocks.horsepowered.compat.guideme.GuideMECompat;
@@ -154,10 +156,13 @@ public class HorsePowerMod {
                 Capabilities.Item.BLOCK,
                 ModBlockEntities.CHOPPING_BLOCK.get(),
                 (be, side) -> new WorldlyContainerWrapper(be, side));
-        event.registerBlockEntity(
+        event.registerBlock(
                 Capabilities.Item.BLOCK,
-                ModBlockEntities.DRYING_RACK.get(),
-                (be, side) -> new WorldlyContainerWrapper(be, side));
+                (level, pos, state, be, side) -> {
+                    DryingRackBlockEntity main = BlockDryingRack.getMainBlockEntity(level, state, pos);
+                    return main == null ? null : new WorldlyContainerWrapper(main, side);
+                },
+                ModBlocks.DRYING_RACK.get());
         event.registerBlockEntity(
                 Capabilities.Item.BLOCK,
                 ModBlockEntities.GRANITE_ANVIL.get(),

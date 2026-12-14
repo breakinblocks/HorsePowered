@@ -1,5 +1,6 @@
 package com.breakinblocks.horsepowered.blockentity;
 
+import com.breakinblocks.horsepowered.blocks.BlockDryingRack;
 import com.breakinblocks.horsepowered.recipes.DryingRackRecipe;
 import com.breakinblocks.horsepowered.recipes.HPRecipeInput;
 import com.breakinblocks.horsepowered.recipes.HPRecipes;
@@ -56,6 +57,25 @@ public class DryingRackBlockEntity extends BlockEntity implements WorldlyContain
             }
         }
         super.preRemoveSideEffects(pos, state);
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        invalidateRackCapabilities();
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        invalidateRackCapabilities();
+    }
+
+    private void invalidateRackCapabilities() {
+        if (level == null || level.isClientSide()) return;
+        BlockState state = getBlockState();
+        if (!state.hasProperty(BlockDryingRack.FACING)) return;
+        BlockDryingRack.invalidateRackCapabilities(level, worldPosition, state.getValue(BlockDryingRack.FACING));
     }
 
     public int getProgress(int slot) {
