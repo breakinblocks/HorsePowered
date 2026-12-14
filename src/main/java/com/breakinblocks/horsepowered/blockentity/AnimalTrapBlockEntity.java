@@ -2,6 +2,7 @@ package com.breakinblocks.horsepowered.blockentity;
 
 import com.breakinblocks.horsepowered.recipes.HPRecipes;
 import com.breakinblocks.horsepowered.recipes.TrappingRecipe;
+import com.breakinblocks.horsepowered.util.PreviewEntityIds;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
@@ -490,6 +491,7 @@ public class AnimalTrapBlockEntity extends HPBlockEntityBase {
             try {
                 Entity built = capturedEntityType.create(level, EntitySpawnReason.LOAD);
                 if (built != null) {
+                    PreviewEntityIds.assign(built);
                     ValueInput input =
                             TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), capturedEntityTag);
                     built.load(input);

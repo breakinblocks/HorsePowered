@@ -1,6 +1,7 @@
 package com.breakinblocks.horsepowered.blockentity;
 
 import com.breakinblocks.horsepowered.config.HorsePowerConfig;
+import com.breakinblocks.horsepowered.util.PreviewEntityIds;
 import com.breakinblocks.horsepowered.util.WorkerStats;
 import com.google.common.collect.Lists;
 import java.util.ArrayList;
@@ -487,6 +488,7 @@ public abstract class HPBlockEntityHorseBase extends HPBlockEntityBase {
                 EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(typeId);
                 Entity entity = type.create(level, EntitySpawnReason.LOAD);
                 if (entity != null) {
+                    PreviewEntityIds.assign(entity);
                     ValueInput input =
                             TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), workerEntityData);
                     entity.load(input);

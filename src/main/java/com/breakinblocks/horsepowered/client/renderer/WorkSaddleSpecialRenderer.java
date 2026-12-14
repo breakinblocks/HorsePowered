@@ -1,5 +1,6 @@
 package com.breakinblocks.horsepowered.client.renderer;
 
+import com.breakinblocks.horsepowered.util.PreviewEntityIds;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
 import java.util.LinkedHashMap;
@@ -54,6 +55,7 @@ public class WorkSaddleSpecialRenderer implements SpecialModelRenderer<Entity> {
         try {
             Entity entity = data.type().create(level, EntitySpawnReason.LOAD);
             if (entity == null) return null;
+            PreviewEntityIds.assign(entity);
             data.loadInto(entity);
             entity.setNoGravity(true);
             entity.setSilent(true);
